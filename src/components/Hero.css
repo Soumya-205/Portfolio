@@ -54,10 +54,6 @@
   background: rgba(245, 237, 225, 0.12);
 }
 
-.nav-pill-admin {
-  color: #e0b95a;
-}
-
 .hero-intro {
   margin-top: 4.5rem;
 }
@@ -74,9 +70,15 @@
 .hero-name {
   font-family: "Bagel Fat One", sans-serif;
   color: var(--cream);
-  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  font-size: clamp(5.5rem, 15vw, 10rem);
   line-height: 1.1;
   margin: 0;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .hero-tagline {
@@ -104,4 +106,87 @@
   .hero-intro {
     margin-top: 0.5rem;
   }
+}
+
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  background: var(--coral);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-circle-1 {
+  width: 34px;
+  height: 34px;
+  top: 12%;
+  left: 6%;
+  animation: drift1 9s ease-in-out infinite;
+}
+
+.hero-circle-2 {
+  width: 70px;
+  height: 70px;
+  top: 8%;
+  right: 6%;
+  animation: drift2 12s ease-in-out infinite;
+}
+
+.hero-circle-3 {
+  width: 16px;
+  height: 16px;
+  bottom: 17%;
+  left: 72%;
+  animation: drift3 8s ease-in-out infinite;
+}
+
+.hero-circle-4 {
+  width: 70px;
+  height: 70px;
+  bottom: 4%;
+  corner-top-right-shape: 45%;
+  animation: drift3 15s ease-in-out infinite;
+}
+
+.hero-circle-5 {
+  width: 62px;
+  height: 62px;
+  bottom: 70%;
+  left: 60%;
+  animation: drift3 15s ease-in-out infinite;
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(15px, -20px); }
+}
+
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-18px, 12px); }
+}
+
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, 18px); }
+}
+
+@keyframes drift4 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, 28px); }
+}
+
+@keyframes drift4 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, 38px); }
+}
+
+.hero-subtitle {
+  color: var(--cream);
+  opacity: 0.7;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.75rem;
 }
