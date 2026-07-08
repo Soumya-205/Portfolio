@@ -16,7 +16,7 @@ Personal portfolio website showcasing my projects, skills, and background in Dat
 ## Sections
 
 - Home
-- Projects
+- Projects (coming soon)
 - About (coming soon)
 - Skills (coming soon)
 - Resume (coming soon)
