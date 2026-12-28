@@ -2,7 +2,7 @@
 
 My personal portfolio: a retro pink desktop where every project is a fabric swatch you can click open.
 
-### [Visit the live site](https://soumya-205.github.io/Portfolio/)
+**Live site:** https://soumya-205.github.io/Portfolio/
 
 [![Portfolio home page, with my name in pink on a gingham background and floating pixel stickers](docs/home.png)](https://soumya-205.github.io/Portfolio/)
 
