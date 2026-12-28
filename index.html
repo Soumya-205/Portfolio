@@ -1,13 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soumya Shradha</title>
+<meta name="description" content="Soumya Shradha, data science student at Manipal University Jaipur. Projects in machine learning, LLM agents and distributed systems.">
+<meta property="og:title" content="Soumya Shradha">
+<meta property="og:description" content="Data science student. Projects in machine learning, LLM agents and distributed systems.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+  <!-- Name and message -->
+  <header class="hero">
+    <h1 class="float-a">Soumya<br>Shradha</h1>
+    <div class="holder message">
+      <img class="sticker computer float-b" src="stickers/computer.webp" alt="">
+      <div class="window">
+        <div class="bar lilac"><span>Message</span><span class="red-x" aria-hidden="true">x</span></div>
+        <p>Hi! I'm a third-year data science student at Manipal University Jaipur. I build things end to end, one late-night debugging session at a time.</p>
+        <p><strong>Looking for a summer 2027 internship.</strong></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects: the list itself comes from projects.js -->
+  <section class="holder" id="projects">
+    <img class="sticker headphones float-c" src="stickers/headphones.webp" alt="">
+    <img class="sticker disc side sway-a" src="stickers/disc.webp" alt="">
+    <img class="sticker camera side sway-b" src="stickers/camera.webp" alt="">
+    <div class="window white">
+      <div class="bar"><h2>The collection</h2><span class="dots" aria-hidden="true">_ □ x</span></div>
+      <div id="collection"></div>
+      <noscript><p>See my projects on <a href="https://github.com/Soumya-205">GitHub</a>.</p></noscript>
+    </div>
+  </section>
+
+  <div class="row">
+    <!-- Skills -->
+    <section class="holder skills" id="skills">
+      <img class="sticker mug float-b" src="stickers/mug.webp" alt="">
+      <div class="window grey">
+        <div class="bar"><h2>Skills</h2></div>
+        <div class="panel">
+          <div><strong>Languages</strong><br>Python, C++, Java, SQL</div>
+          <div><strong>Data and ML</strong><br>PyTorch, scikit-learn, pandas, NumPy</div>
+          <div><strong>LLMs</strong><br>LangGraph, LangChain, ChromaDB, Ollama</div>
+          <div><strong>Web and tools</strong><br>Flask, React, Next.js, Git</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="holder achievements" id="achievements">
+      <img class="sticker books float-c" src="stickers/books.webp" alt="">
+      <div class="window white">
+        <div class="bar lilac"><h2>Achievements</h2></div>
+        <ul>
+          <li>9.25 CGPA in B.Tech Computer Science (Data Science)</li>
+          <li>Amazon ML Summer School 2026, top 2.2% of 1,34,421 applicants</li>
+          <li>NPTEL Programming in Java, Elite + Gold, 94%</li>
+          <li>NPTEL Operating Systems, Elite, top 5%</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- On phones the disc and camera sit here instead of at the sides -->
+  <div class="phone-stickers" aria-hidden="true">
+    <img class="sway-a" src="stickers/disc.webp" alt="" width="104">
+    <img class="sway-b" src="stickers/camera.webp" alt="" width="134">
+  </div>
+</main>
+
+<!-- Bottom bar -->
+<nav class="taskbar" aria-label="Main">
+  <button id="open-resume" class="dark">Resume</button>
+  <a href="https://github.com/Soumya-205">GitHub</a>
+  <a href="https://www.linkedin.com/in/soumyashradha/">LinkedIn</a>
+  <span class="email">soumyashradha449@gmail.com</span>
+</nav>
+
+<!-- Project player: filled in by script.js when a project is clicked -->
+<dialog id="player" aria-labelledby="player-name"></dialog>
+
+<!-- Resume window -->
+<dialog id="resume" aria-labelledby="resume-name">
+  <div class="bar lilac">
+    <h2 id="resume-name">Resume</h2>
+    <a class="download" href="resume/Soumya_Shradha_Resume.pdf" download>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M7 1h4v7h4l-6 6-6-6h4zM2 15h14v2H2z" fill="#ffc0cd"/></svg>Download
+    </a>
+    <button class="close" aria-label="Close">×</button>
+  </div>
+  <img src="resume/preview.webp" alt="Resume of Soumya Shradha, one page. Use Download for the PDF." loading="lazy" width="1190" height="1540">
+</dialog>
+
+<script src="projects.js"></script>
+<script src="script.js"></script>
+</body>
 </html>
