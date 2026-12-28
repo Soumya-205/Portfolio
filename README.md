@@ -48,4 +48,4 @@ Looking for a data science or software engineering internship for summer 2027.
 - LinkedIn: [soumyashradha](https://www.linkedin.com/in/soumyashradha/)
 - GitHub: [Soumya-205](https://github.com/Soumya-205)
 
-Fonts: Bagel Fat One, Jersey 10 and IBM Plex Sans, under the SIL Open Font License.
+
