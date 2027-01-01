@@ -32,6 +32,10 @@ $("collection").addEventListener("click", e => {
   $("player").showModal();
 });
 
+// Project names in About me open the same window
+document.querySelectorAll("[data-open]").forEach(word => word.addEventListener("click", () =>
+  $("collection").children[PROJECTS.findIndex(p => p.name === word.dataset.open)].click()));
+
 $("open-resume").addEventListener("click", () => $("resume").showModal());
 
 // Close with the X or a click outside the window (Esc already works)

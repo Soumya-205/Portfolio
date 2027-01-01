@@ -8,19 +8,22 @@ My personal portfolio: a retro pink desktop where every project is a fabric swat
 
 ## What's inside
 
-- **The collection:** six projects, each with its own pattern. Click one to see a screenshot, key numbers and how it works.
+- **The collection:** six projects, each with its own fabric pattern that ripples like water when you hover. Click one to see a screenshot, key numbers and how it works.
+- **A working desktop:** drag the windows and stickers around, and minimise, enlarge or close any window.
+- **Three themes:** pink, green or yellow gingham, with a cursor that changes colour to match. The site remembers your choice.
 - **Resume:** read it on the page or download the PDF.
-- **Floating stickers:** they stay still for visitors who have reduced motion turned on.
-- **Any screen:** works on phones, tablets and laptops.
+- **For everyone:** works on phones, tablets and laptops, can be used with a keyboard, and keeps still for visitors who have reduced motion turned on.
 
-![The CloudShadow project window, open over the home page](docs/project.png)
+![The ArthaSetu project window, open over the home page](docs/project.png)
+
+![The same desktop in the green and yellow themes](docs/themes.png)
 
 ## Projects
 
 | Project | What it does | Built with |
 |---|---|---|
 | [CloudShadow](https://github.com/Soumya-205/CloudShadow) ([live](https://cloudshadow.vercel.app/)) | Shows which Indian services go dark if a cloud company fails | Python, Next.js, GitHub Actions |
-| [ArthaSetu](https://github.com/Soumya-205/ArthaSetu) | Banking agent that works out why a customer is stuck before helping | LangGraph, Mistral, ChromaDB |
+| [ArthaSetu](https://github.com/Soumya-205/ArthaSetu) | AI assistant that helps banks win new customers and get existing ones to go digital | LangGraph, Mistral, ChromaDB |
 | [ImbalanceCRT](https://github.com/Soumya-205/ImbalanceCRT) | Studies why a NeurIPS 2025 method struggles when one class is rare | PyTorch, scikit-learn |
 | [DeVault](https://github.com/Soumya-205/DeVault) | Distributed store that keeps answering when a node goes down | Python, TCP sockets, Flask, React |
 | [Moodify](https://github.com/Soumya-205/Moodify) | Suggests songs and films from how you say you feel | LLaMA 3, scikit-learn, Flask |
@@ -32,10 +35,11 @@ Plain HTML, CSS and JavaScript, with no framework or build step. Hosted on GitHu
 
 | File | What it holds |
 |---|---|
-| `index.html` | Page content: message, skills, achievements, links |
+| `index.html` | Page content: about me, skills, achievements, links |
 | `projects.js` | The text and pattern for each project |
 | `style.css` | Colours and layout |
-| `script.js` | Opening and closing the windows |
+| `script.js` | Opening the project and resume windows |
+| `desktop.js` | Start-up screen, themes, dragging, window buttons and the water ripple |
 | `resume/` | The resume PDF and its preview picture |
 
 To run it on your computer, download the repo and open `index.html`.

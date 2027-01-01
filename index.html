@@ -31,15 +31,22 @@
 </div>
 
 <main>
-  <!-- Name and message -->
+  <!-- Name and About me -->
   <header class="hero">
-    <h1 class="float-a">Soumya<br>Shradha</h1>
-    <div class="holder message">
+    <div class="title">
+      <h1 class="float-a">Soumya<br>Shradha</h1>
+      <a class="see" href="#projects">See my projects</a>
+    </div>
+    <div class="holder message" id="about">
       <img class="sticker computer float-b" src="stickers/computer.webp" alt="">
-      <div class="window" data-name="Message">
-        <div class="bar lilac"><span>Message</span></div>
-        <p>Hi! I'm a third-year data science student at Manipal University Jaipur. I build things end to end, one late-night debugging session at a time.</p>
-        <p><strong>Looking for a summer 2027 internship.</strong></p>
+      <div class="window" data-name="About me">
+        <div class="bar lilac"><h2>About me</h2></div>
+        <!-- Write about yourself here. Each <p> is one paragraph.
+             data-open="Name" makes a word open that project (same name as in projects.js). -->
+        <p>Hi, I'm Soumya! Welcome to my desktop. Go on, <span class="can-drag">drag something around</span><span class="can-tap">tap something</span>.</p>
+        <p>I'm a third-year Data Science student at Manipal University Jaipur, and I like turning real-world problems into something useful with ideas and code. Flights cancelled because a cloud went down? I built <button class="open" data-open="CloudShadow">CloudShadow</button>. Bank customers and bankers not quite connecting? I built <button class="open" data-open="ArthaSetu">ArthaSetu</button>. And there are many more to come!</p>
+        <p>When I'm not coding, you'll find me lost in art and music.</p>
+        <p><strong>Looking for a summer 2027 internship. Let's build something useful together!</strong></p>
       </div>
     </div>
   </header>

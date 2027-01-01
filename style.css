@@ -25,7 +25,8 @@
 
 *{box-sizing:border-box;min-width:0}
 
-html{overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Cursor: takes the colour of the background */
 @media(pointer:fine){
@@ -73,16 +74,26 @@ main{max-width:1160px;margin:0 auto;padding:100px 24px 72px;display:flex;flex-di
 .window.full{position:fixed;inset:0 0 var(--task,64px);z-index:900!important;transform:none!important;overflow:auto;animation:grow .25s}
 .window.full>.bar{position:sticky;top:0;z-index:2}
 .window.full>:not(.bar){max-width:1160px;margin-inline:auto}
-.window.full>p{font-size:26px;line-height:1.5;padding-top:28px}
+.window.full>p{font-size:24px;line-height:1.5;padding-top:20px}
 @keyframes grow{from{scale:.9;opacity:.4}}
 html:has(.window.full){overflow:hidden}
 
-/* Name and message */
+/* Name and About me */
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:172px 40px}
-h1{flex:999 1 560px;font:400 clamp(74px,13.4vw,176px)/1.02 Bagel,sans-serif;color:var(--name);-webkit-text-stroke:14px #fff;paint-order:stroke fill}
-.message{flex:1 1 330px}
-.message p{padding:18px 20px 8px;font-size:18px}
-.message p+p{padding:0 20px 20px}
+.title{flex:999 1 560px}
+h1{font:400 clamp(74px,13.4vw,176px)/1.02 Bagel,sans-serif;color:var(--name);-webkit-text-stroke:14px #fff;paint-order:stroke fill}
+.see{display:inline-flex;align-items:center;min-height:50px;margin-top:30px;padding:0 24px;border:var(--line);background:var(--bar);color:var(--ink);font:400 28px/1 Jersey,monospace;text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
+.see:hover{background:#fff}
+.see:active{transform:translate(5px,5px);box-shadow:none}
+.message{flex:1 1 380px}
+.message p{padding:0 20px 11px;font-size:16.5px}
+.message .bar+p{padding-top:16px}
+.message p:last-child{padding-bottom:18px}
+
+.open{display:inline;padding:0;border:0;background:linear-gradient(var(--player),var(--player)) 0 100%/100% 2px no-repeat;color:#8a1450;font-weight:700}
+.open:hover{background-size:100% 100%;color:#fff}
+.can-drag{display:none}
+@media(pointer:fine) and (min-width:901px){.can-drag{display:inline}.can-tap{display:none}}
 
 /* Stickers */
 .held{animation-play-state:paused!important;rotate:-6deg}
@@ -171,8 +182,12 @@ dialog h2{flex:1;font-size:32px}
 #player{border-color:#3d0a24;background:var(--player)}
 #player .bar{background:var(--player);color:#fff}
 .screen{margin:0 8px;background:#0c0a0b}
-.screen img{display:block;width:100%;height:auto;max-height:min(42vh,380px);object-fit:contain}
+.screen img{display:block;width:100%;height:auto;max-height:min(36vh,380px);object-fit:contain}
 .about{margin:0 8px;padding:20px 22px 22px;background:#fff3f7;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 36px}
+@media(min-width:760px){
+  #player .about{grid-template-columns:1.75fr 1fr}
+  #player .controls{position:sticky;bottom:0;background:var(--player)}   /* links stay in view */
+}
 .about .line{margin-bottom:8px;font-size:19px;line-height:1.35;font-weight:700}
 .facts{display:flex;flex-direction:column;gap:12px}
 .facts b{font:400 26px/1.1 Bagel,sans-serif;color:#b01658}
@@ -186,8 +201,13 @@ dialog h2{flex:1;font-size:32px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--blush);border:2px solid #3d0a24;color:var(--ink);font-weight:700;text-decoration:none}
 .links a:hover{background:#fff}
 
-@media(min-width:978px) and (max-width:1312px){
-  main{padding-top:180px}   /* room for the computer above the message */
+@media(min-width:1044px){
+  /* Name and About me side by side: the computer keeps its own space, however long the text is */
+  main{padding-top:26px}
+  .hero{align-items:center}
+  .message .window{margin-top:164px}
+  .message .window.full{margin-top:0}
+  .computer{bottom:auto;top:18px}
 }
 @media(max-width:1240px){
   .taskbar .windows [data-s=open]{display:none}
