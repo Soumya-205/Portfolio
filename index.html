@@ -9,8 +9,26 @@
 <meta property="og:description" content="Data science student. Projects in machine learning, LLM agents and distributed systems.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Runs before the page is drawn, so the saved colour and the start-up screen don't flicker in
+  const START_EVERY_TIME = false;  // true = play it on every refresh
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "pink"; } catch {}
+  let started = false;
+  try { started = sessionStorage.getItem("started"); } catch {}
+  if ((START_EVERY_TIME || !started) && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    document.documentElement.classList.add("starting");
+</script>
 </head>
 <body>
+
+<!-- Start-up screen -->
+<div class="boot" id="boot">
+  <img src="stickers/computer.webp" alt="" width="150">
+  <p>Soumya OS is starting</p>
+  <div class="load"><i id="boot-bar"></i></div>
+  <p class="step" id="boot-step">Ironing the gingham</p>
+  <button id="boot-skip">Click anywhere to skip</button>
+</div>
 
 <main>
   <!-- Name and message -->
@@ -18,8 +36,8 @@
     <h1 class="float-a">Soumya<br>Shradha</h1>
     <div class="holder message">
       <img class="sticker computer float-b" src="stickers/computer.webp" alt="">
-      <div class="window">
-        <div class="bar lilac"><span>Message</span><span class="red-x" aria-hidden="true">x</span></div>
+      <div class="window" data-name="Message">
+        <div class="bar lilac"><span>Message</span></div>
         <p>Hi! I'm a third-year data science student at Manipal University Jaipur. I build things end to end, one late-night debugging session at a time.</p>
         <p><strong>Looking for a summer 2027 internship.</strong></p>
       </div>
@@ -31,8 +49,8 @@
     <img class="sticker headphones float-c" src="stickers/headphones.webp" alt="">
     <img class="sticker disc side sway-a" src="stickers/disc.webp" alt="">
     <img class="sticker camera side sway-b" src="stickers/camera.webp" alt="">
-    <div class="window white">
-      <div class="bar"><h2>The collection</h2><span class="dots" aria-hidden="true">_ □ x</span></div>
+    <div class="window white" data-name="Collection">
+      <div class="bar"><h2>The collection</h2></div>
       <div id="collection"></div>
       <noscript><p>See my projects on <a href="https://github.com/Soumya-205">GitHub</a>.</p></noscript>
     </div>
@@ -42,7 +60,7 @@
     <!-- Skills -->
     <section class="holder skills" id="skills">
       <img class="sticker mug float-b" src="stickers/mug.webp" alt="">
-      <div class="window grey">
+      <div class="window grey" data-name="Skills">
         <div class="bar"><h2>Skills</h2></div>
         <div class="panel">
           <div><strong>Languages</strong><br>Python, C++, Java, SQL</div>
@@ -56,7 +74,7 @@
     <!-- Achievements -->
     <section class="holder achievements" id="achievements">
       <img class="sticker books float-c" src="stickers/books.webp" alt="">
-      <div class="window white">
+      <div class="window white" data-name="Achievements">
         <div class="bar lilac"><h2>Achievements</h2></div>
         <ul>
           <li>9.25 CGPA in B.Tech Computer Science (Data Science)</li>
@@ -80,6 +98,8 @@
   <button id="open-resume" class="dark">Resume</button>
   <a href="https://github.com/Soumya-205">GitHub</a>
   <a href="https://www.linkedin.com/in/soumyashradha/">LinkedIn</a>
+  <span class="windows" id="windows"></span>
+  <span class="themes" id="themes" role="group" aria-label="Background colour"></span>
   <span class="email">soumyashradha449@gmail.com</span>
 </nav>
 
@@ -100,5 +120,6 @@
 
 <script src="projects.js"></script>
 <script src="script.js"></script>
+<script src="desktop.js"></script>
 </body>
 </html>

@@ -19,20 +19,37 @@
   --line:3px solid var(--ink);
 }
 
+/* Background themes */
+:root[data-theme=green]{--check:rgba(141,181,118,.42);--ground:#fffdf3;--name:#3f7d33;--bar:#a9cf95}
+:root[data-theme=yellow]{--check:rgba(245,190,95,.5);--ground:#fff;--name:#b85708;--bar:#f6c667}
+
 *{box-sizing:border-box;min-width:0}
+
+html{overflow-x:clip}
+
+/* Cursor: takes the colour of the background */
+@media(pointer:fine){
+  :root{cursor:url(cursors/pink-arrow.png) 1 1,auto;cursor:image-set(url(cursors/pink-arrow.png) 1x,url(cursors/pink-arrow-2x.png) 2x) 1 1,auto}
+  :root :is(a,button,button *,a *){cursor:url(cursors/pink-hand.png) 9 1,pointer;cursor:image-set(url(cursors/pink-hand.png) 1x,url(cursors/pink-hand-2x.png) 2x) 9 1,pointer}
+  :root[data-theme=green]{cursor:url(cursors/green-arrow.png) 1 1,auto;cursor:image-set(url(cursors/green-arrow.png) 1x,url(cursors/green-arrow-2x.png) 2x) 1 1,auto}
+  :root[data-theme=green] :is(a,button,button *,a *){cursor:url(cursors/green-hand.png) 9 1,pointer;cursor:image-set(url(cursors/green-hand.png) 1x,url(cursors/green-hand-2x.png) 2x) 9 1,pointer}
+  :root[data-theme=yellow]{cursor:url(cursors/yellow-arrow.png) 1 1,auto;cursor:image-set(url(cursors/yellow-arrow.png) 1x,url(cursors/yellow-arrow-2x.png) 2x) 1 1,auto}
+  :root[data-theme=yellow] :is(a,button,button *,a *){cursor:url(cursors/yellow-hand.png) 9 1,pointer;cursor:image-set(url(cursors/yellow-hand.png) 1x,url(cursors/yellow-hand-2x.png) 2x) 9 1,pointer}
+}
 body{
   margin:0;color:var(--ink);font:400 16px/1.5 Plex,Verdana,sans-serif;
-  overflow-x:hidden;overflow-x:clip;padding-bottom:68px;
+  overflow-x:hidden;overflow-x:clip;padding-bottom:var(--task,68px);
   background:
     repeating-linear-gradient(0deg,var(--check) 0 42px,transparent 42px 84px),
     repeating-linear-gradient(90deg,var(--check) 0 42px,transparent 42px 84px),
     var(--ground);
 }
-body:has(dialog[open]){overflow:hidden}
+html:has(dialog[open]){overflow:hidden}
 h1,h2,p,ul,ol{margin:0;padding:0}
 h2{font:400 30px/1 Jersey,monospace}
 a{color:#8a1450}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit}
+@media(pointer:coarse){button{cursor:pointer}}
 :focus-visible{outline:3px solid #8a1450;outline-offset:2px}
 
 main{max-width:1160px;margin:0 auto;padding:100px 24px 72px;display:flex;flex-direction:column;gap:132px}
@@ -44,8 +61,21 @@ main{max-width:1160px;margin:0 auto;padding:100px 24px 72px;display:flex;flex-di
 .window.grey{background:#d9d4d6}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bar);border-bottom:var(--line);font:400 26px/1 Jersey,monospace}
 .lilac{background:var(--lilac)}
-.dots{letter-spacing:6px;white-space:nowrap}
-.red-x{background:#d62832;color:#fff;border:2px solid var(--ink);padding:0 7px 2px}
+
+/* Window buttons (added by desktop.js) */
+.window>.bar{gap:10px;min-height:50px;padding:6px 8px 6px 14px;user-select:none}
+.ctl{display:flex;flex:none;gap:5px}
+.ctl button{width:34px;height:34px;padding:0;border:2px solid var(--ink);background:#fff;display:grid;place-items:center}
+.ctl button:hover{background:var(--blush)}
+.ctl .no:hover{background:#d62832;color:#fff}
+.window{transition:scale .35s,opacity .35s,visibility 0s}
+.window.gone{scale:.25;opacity:0;visibility:hidden;transform-origin:50% 100%;transition:scale .35s,opacity .35s,visibility 0s .35s}
+.window.full{position:fixed;inset:0 0 var(--task,64px);z-index:900!important;transform:none!important;overflow:auto;animation:grow .25s}
+.window.full>.bar{position:sticky;top:0;z-index:2}
+.window.full>:not(.bar){max-width:1160px;margin-inline:auto}
+.window.full>p{font-size:26px;line-height:1.5;padding-top:28px}
+@keyframes grow{from{scale:.9;opacity:.4}}
+html:has(.window.full){overflow:hidden}
 
 /* Name and message */
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:172px 40px}
@@ -55,6 +85,8 @@ h1{flex:999 1 560px;font:400 clamp(74px,13.4vw,176px)/1.02 Bagel,sans-serif;colo
 .message p+p{padding:0 20px 20px}
 
 /* Stickers */
+.held{animation-play-state:paused!important;rotate:-6deg}
+@media(pointer:fine) and (min-width:901px){.sticker{touch-action:none;user-select:none}.window>.bar{touch-action:none}}
 .sticker{position:absolute;bottom:100%}
 .computer{right:28px;width:156px;margin-bottom:-3px}
 .headphones{left:34px;width:112px;margin-bottom:-4px}
@@ -79,7 +111,12 @@ h1{flex:999 1 560px;font:400 clamp(74px,13.4vw,176px)/1.02 Bagel,sans-serif;colo
 #collection{padding:10px 28px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}
 .project{display:flex;gap:18px;align-items:flex-start;padding:18px 8px;border:0;background:none;text-align:left;line-height:1.45}
 .project:hover{background:#ffe3ee}
-.project i{flex:none;width:96px;height:116px;border:2px solid var(--ink)}
+.project i{flex:none;position:relative;width:96px;height:116px;border:2px solid var(--ink);overflow:hidden}
+/* Water ripple: circles of the same fabric, stacked from big to small */
+.ring{position:absolute;inset:0}
+.ring[hidden]{display:none}
+.ring b{position:absolute;inset:0}
+.ring::after{content:"";position:absolute;inset:0;background:var(--glow,#fff);opacity:var(--o,0)}
 .project strong{display:block;margin-bottom:5px;font:400 24px/1.1 Bagel,sans-serif}
 
 /* Skills and achievements */
@@ -90,11 +127,33 @@ h1{flex:999 1 560px;font:400 clamp(74px,13.4vw,176px)/1.02 Bagel,sans-serif;colo
 .achievements ul{padding:20px 22px 22px 40px;display:flex;flex-direction:column;gap:10px}
 
 /* Bottom bar */
-.taskbar{position:fixed;inset:auto 0 0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;background:var(--bar);border-top:var(--line)}
+.taskbar{position:fixed;inset:auto 0 0;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;background:var(--bar);border-top:var(--line)}
 .taskbar a,.taskbar button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:#fbe4ec;color:var(--ink);font:400 25px/1 Jersey,monospace;text-decoration:none}
 .taskbar .dark{background:var(--ink);color:#fff}
 .taskbar a:hover,.taskbar button:hover{background:#fff;color:var(--ink)}
-.email{margin-left:auto;padding:6px 4px;font-weight:600;font-size:17px;line-height:1.2;user-select:all}
+.windows{display:flex;flex-wrap:wrap;gap:6px;margin-left:14px}
+.windows:not(:has([data-s=min],[data-s=closed],[data-s=open])){display:none}
+.taskbar .windows button{padding:0 12px;font-size:22px;background:none}
+.taskbar .windows [data-s=open]{background:#fff;box-shadow:inset 0 -4px var(--player)}
+.taskbar .windows [data-s=min]{background:#fbe4ec}
+.taskbar .windows [data-s=closed]{border-style:dashed}
+.themes{display:flex;gap:6px;margin-left:auto}
+.taskbar .themes button{width:36px;min-height:36px;padding:0}
+.themes [aria-pressed=true]{outline:3px solid var(--player);outline-offset:1px}
+.email{padding:6px 4px;font-weight:600;font-size:17px;line-height:1.2;user-select:all}
+
+/* Start-up screen */
+.boot{display:none}
+.starting .boot{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--player);color:#fff;transition:transform .65s cubic-bezier(.7,0,.3,1)}
+.starting .boot.up{transform:translateY(-101%)}
+html.starting{overflow:hidden}
+.boot img{image-rendering:pixelated;animation:bob 2.4s ease-in-out infinite}
+.boot p{font:400 38px/1 Jersey,monospace}
+.boot .step{font-size:24px;color:#ffd3e4}
+.load{width:min(320px,70%);height:28px;border:3px solid #fff;padding:3px}
+.load i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#ffc0cd 0 14px,transparent 14px 18px)}
+.boot button{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 20px;border:2px solid var(--ink);background:#fbe4ec;color:var(--ink);font:400 24px/1 Jersey,monospace}
+.boot button:hover{background:#fff}
 
 /* Pop-up windows */
 dialog{width:calc(100% - 28px);max-width:940px;max-height:calc(100dvh - 40px);padding:0;border:var(--line);color:var(--ink);overflow-y:auto}
@@ -130,11 +189,19 @@ dialog h2{flex:1;font-size:32px}
 @media(min-width:978px) and (max-width:1312px){
   main{padding-top:180px}   /* room for the computer above the message */
 }
+@media(max-width:1240px){
+  .taskbar .windows [data-s=open]{display:none}
+}
 @media(max-width:900px){
+  .window.gone{display:none}
+  .windows{margin-left:0}
   .side{display:none}
   .phone-stickers{display:flex}
 }
 @media(max-width:560px){
-  body{padding-bottom:108px}
+  .taskbar{padding:7px 10px;gap:7px}
+  .taskbar a,.taskbar button{padding:0 14px}
+  .windows{order:1}.email{order:2;font-size:15px}.themes{order:3}
+  .taskbar .themes button{width:32px;min-height:32px}
   #collection{padding:8px 24px}
 }
